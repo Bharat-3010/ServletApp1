@@ -7,6 +7,7 @@ public class Employee {
 	private String password;
 	private String gender;
 	private String city;
+	private String exCompany;
 	
 	
 	public Employee(String name, String email, String password, String gender, String city) {
