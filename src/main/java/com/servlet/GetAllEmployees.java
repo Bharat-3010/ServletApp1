@@ -32,3 +32,21 @@ public class GetAllEmployees extends HttpServlet {
 	}
 	
 }
+
+
+protected void service(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		
+		EmployeeService service=new EmployeeService();
+		
+		ArrayList<Employee> employees = service.getAllEmp();
+		
+		if(employees.isEmpty())
+		{
+			req.setAttribute("msg", "Employees not found in Database");
+			req.getRequestDispatcher("employees.jsp").forward(req, resp);
+		}else
+		{
+			req.setAttribute("employees", employees);
+			req.getRequestDispatcher("employees.jsp").forward(req, resp);
+		}
+	}
